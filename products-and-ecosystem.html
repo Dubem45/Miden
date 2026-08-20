@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products & Ecosystem — Miden Handbook</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">
+    <img src="favicon.png" alt="Miden" />
+    <span>MIDEN</span> HANDBOOK
+  </a>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="what-is-miden.html">What is Miden</a></li>
+      <li><a href="why-miden-exists.html">Why It Exists</a></li>
+      <li><a href="core-concepts.html">Core Concepts</a></li>
+      <li><a href="how-miden-works.html">How It Works</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+    </ul>
+    <button class="theme-toggle" id="theme-toggle">☀ Light</button>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="what-is-miden.html">01 — What is Miden?</a>
+  <a href="why-miden-exists.html">02 — Why Miden Exists</a>
+  <a href="core-concepts.html">03 — Core Concepts</a>
+  <a href="how-miden-works.html">04 — How Miden Works</a>
+  <a href="local-vs-delegated.html">05 — Local vs Delegated Proving</a>
+  <a href="privacy-and-guardian.html">06 — Privacy & Guardian</a>
+  <a href="products-and-ecosystem.html">07 — Products & Ecosystem</a>
+  <a href="glossary.html">08 — Glossary</a>
+</div>
+
+<main>
+  <div class="page-header">
+    <span class="page-eyebrow">07 — Ecosystem</span>
+    <h1>Products & Ecosystem</h1>
+    <p class="lead">Miden is not just a protocol sitting in isolation. A growing set of real products are already being built on top of it, and looking at them is the fastest way to understand what Miden actually unlocks in practice.</p>
+  </div>
+
+  <div class="content">
+
+    <h3>Qash</h3>
+    <p>Qash is a business-focused neobank built on Miden, designed to handle payroll and treasury management entirely onchain. A company can pay its employees and manage its working capital using crypto rails, while keeping salaries, balances, and internal financial movements private rather than exposed to competitors or the public. This is precisely the kind of use case that public blockchains have never been able to support comfortably, since a normal public ledger would put every paycheck on display.</p>
+
+    <h3>ZoroSwap</h3>
+    <p>ZoroSwap is a decentralized exchange built on Miden that pairs an oracle-informed automated market maker with the option to keep trades private. Unlike a typical DEX where every trade and every position is visible the instant it happens, ZoroSwap lets users choose between public and private execution, depending on whether they need their activity visible or need to keep their trading strategy to themselves.</p>
+
+    <h3>Lumina Engine</h3>
+    <p>Lumina Engine is an institutional-grade dark pool built on Miden. In traditional finance, dark pools let large institutions trade significant positions without revealing their size or intent to the broader market until after the trade settles. Lumina brings that same concept onchain — something effectively impossible on a fully transparent blockchain, since revealing a trade's size before it settles is exactly the problem a dark pool exists to prevent.</p>
+
+    <h3>Dome</h3>
+    <p>Dome is a cross-chain platform for private financial flows, built to move value across different blockchain networks while keeping the underlying financial details private throughout the process. As more activity spreads across multiple chains, being able to move funds between them without broadcasting every detail of the transfer becomes a real and growing need, and Dome is built specifically to answer that need on top of Miden.</p>
+
+    <h3>Sempo</h3>
+    <p>Sempo is a real operator already building on Miden, focused on borderless finance for Egypt and the wider MENA region. It uses Miden together with Guardian to offer privacy-preserving, stablecoin-powered remittances — giving people a single account to receive payments, hold dollar balances, send money instantly, and convert locally, all without exposing their salary or transaction history on a public ledger. It is a concrete example of Miden's privacy model solving a real problem for real people sending money across borders.</p>
+
+    <h3>Miden Guardian, Browser Wallet, and Inicio Labs</h3>
+    <p>Beyond standalone applications, a layer of infrastructure is forming around Miden to make building on it easier. Miden Guardian, covered in the previous page, handles backup, sync, and multi-party coordination for private accounts. Miden Browser Wallet gives users a simple in-browser wallet for everyday payments without needing to run a full client. Inicio Labs builds a multisig solution specifically for Miden, giving teams and treasuries a way to require multiple approvals before funds move.</p>
+
+    <h3>Miden Name and the developer playground</h3>
+    <p>Miden Name is a name service for the network — the same idea as ENS on Ethereum — letting accounts be referred to by a readable name instead of a long string of characters. For developers, the Miden Playground offers a place to write, test, and run Miden Assembly and Rust-based contracts directly in the browser before deploying anything for real, lowering the barrier to actually trying the protocol firsthand.</p>
+
+    <h3>Why this ecosystem matters</h3>
+    <p>What ties all of these products together is that none of them are generic. Every single one exists specifically because Miden's privacy and architecture made something previously impractical suddenly practical. A private neobank, a programmable dark pool, a borderless remittance product for an underbanked region — these are not products that would have worked on a fully transparent chain. They are the clearest proof that Miden's design choices are not just theoretical, since real teams are already shipping real products built directly on top of them.</p>
+
+  </div>
+
+  <div class="page-nav">
+    <a href="privacy-and-guardian.html">← Privacy & Guardian</a>
+    <a class="next-btn" href="glossary.html">Next: Glossary →</a>
+  </div>
+</main>
+
+<footer>
+  <p>Developed by <a href="https://x.com/J_Caldwell21" target="_blank">Dubem</a> &nbsp;·&nbsp; Not official Miden documentation &nbsp;·&nbsp; <a href="https://miden.xyz" target="_blank">miden.xyz</a></p>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

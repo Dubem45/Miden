@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glossary — Miden Handbook</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">
+    <img src="favicon.png" alt="Miden" />
+    <span>MIDEN</span> HANDBOOK
+  </a>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="what-is-miden.html">What is Miden</a></li>
+      <li><a href="why-miden-exists.html">Why It Exists</a></li>
+      <li><a href="core-concepts.html">Core Concepts</a></li>
+      <li><a href="how-miden-works.html">How It Works</a></li>
+      <li><a href="glossary.html" class="active">Glossary</a></li>
+    </ul>
+    <button class="theme-toggle" id="theme-toggle">☀ Light</button>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="what-is-miden.html">01 — What is Miden?</a>
+  <a href="why-miden-exists.html">02 — Why Miden Exists</a>
+  <a href="core-concepts.html">03 — Core Concepts</a>
+  <a href="how-miden-works.html">04 — How Miden Works</a>
+  <a href="local-vs-delegated.html">05 — Local vs Delegated Proving</a>
+  <a href="privacy-and-guardian.html">06 — Privacy & Guardian</a>
+  <a href="products-and-ecosystem.html">07 — Products & Ecosystem</a>
+  <a href="glossary.html">08 — Glossary</a>
+</div>
+
+<main>
+  <div class="page-header">
+    <span class="page-eyebrow">08 — Reference</span>
+    <h1>Glossary</h1>
+    <p class="lead">Every Term used throughout this handbook, defined in plain language.</p>
+  </div>
+
+  <div class="content">
+
+    <div class="glossary-item">
+      <span class="glossary-term">Account</span>
+      <p class="glossary-def">A data structure on Miden that represents a user or a smart contract. It can hold assets, store data, and run its own code.</p>
+    </div>
+
+    <div class="glossary-item">
+      <span class="glossary-term">Account Storage</span>
+      <p class="glossary-def">The private key-value storage attached to an account, where its data actually lives.</p>
+    </div>
+
+    <div class="glossary-item">
+      <span class="glossary-term">Actor Model</span>
+      <p class="glossary-def">The design Miden's whole system is built around, where each account behaves like its own independent unit that manages its own state and communicates with others by passing messages.</p>
+    </div>
+
+    <div class="glossary-item">
+      <span class="glossary-term">Asset</span>
+      <p class="glossary-def">A digital resource with value fungible or non-fungible  that can be owned, transferred, and held either inside an account or inside a note.</p>
+    </div>
+
+    <div class="glossary-item">
+      <span class="glossary-term">Batch</span>
+      <p class="glossary-def">A group of transactions bundled together so they can be processed and proven more efficiently before being rolled into a block.</p>
+    </div>
+
+    <div class="glossary-item">
+      <span class="glossary-term">Block</span>
+      <p class="glossary-def">A structure that groups multiple batches together and represents a confirmed step forward in the blockchain's state.</p>
+    </div>
+
+    <div class="glossary-item">
+      <span class="glossary-term">Client-Side Proving</span>
+      <p class="glossary-def">The act of generating a zero-knowledge proof on your own device, rather than relying on the network to do it for you.</p>
+    </div>
+
+    <div class="glossary-item">
+      <span class="glossary-term">Delegated Proving</span>
+      <p class="glossary-def">Handing off the heavy work of generating a proof to a specialized external prover, while still keeping the transaction's creation and signing under your own control.</p>
+    </div>
+
+    <div class="glossary-item">
+      <span class="glossary-term">Delta</span>
+      <p class="glossary-def">The difference between two states. Applying a delta to an old state produces the new one.</p>
+    </div>
+
+    <div class="glossary-item">
+      <span class="glossary-term">Edge Blockchain</span>
+      <p class="glossary-def">Miden's own description of itself, referring to how computation is pushed out to the edge  onto individual devices  instead of staying centralized on the network.</p>
+    </div>
+
+    <div class="glossary-item">
+      <span class="glossary-term">Felt</span>
+      <p class="glossary-def">The basic unit of data the Miden VM computes with, representing a number within a specific finite field used for cryptography.</p>
+    </div>
+
+    <div class="glossary-item">
+      <span class="glossary-term">Kernel</span>
+      <p class="glossary-def">The core, foundational part of the Miden VM that provides the base rules and security guarantees every transaction must follow.</p>
+    </div>
+
+    <div class="glossary-item">
+      <span class="glossary-term">Miden Assembly</span>
+      <p class="glossary-def">The low-level programming language the Miden VM actually runs, designed specifically to work efficiently with zero-knowledge proofs.</p>
+    </div>
+
+    <div class="glossary-item">
+      <span class="glossary-term">Miden Guardian</span>
+      <p class="glossary-def">An offchain service built by OpenZeppelin that backs up, syncs, and coordinates private account state across devices and signers, without ever taking custody of funds.</p>
+    </div>
+
+    <div class="glossary-item">
+      <span class="glossary-term">Miden Operator</span>
+      <p class="glossary-def">An entity that runs the infrastructure behind Miden, including verifying proofs, building batches and blocks, and progressing the chain forward.</p>
+    </div>
+
+    <div class="glossary-item">
+      <span class="glossary-term">Note</span>
+      <p class="glossary-def">A message passed between accounts, carrying assets, data, or both, along with a script that defines exactly how it can be used.</p>
+    </div>
+
+    <div class="glossary-item">
+      <span class="glossary-term">Note Script</span>
+      <p class="glossary-def">The small program attached to a note that decides the conditions under which the note can be consumed.</p>
+    </div>
+
+    <div class="glossary-item">
+      <span class="glossary-term">Nullifier</span>
+      <p class="glossary-def">A cryptographic marker that proves a note has already been spent, preventing it from being used twice.</p>
+    </div>
+
+    <div class="glossary-item">
+      <span class="glossary-term">Prover</span>
+      <p class="glossary-def">The part of the system whether a user's own device or a delegated service  responsible for generating the zero-knowledge proof that a transaction was executed correctly.</p>
+    </div>
+
+    <div class="glossary-item">
+      <span class="glossary-term">STARK Proof</span>
+      <p class="glossary-def">The specific type of zero-knowledge proof Miden uses, which lets the network confirm a computation was done correctly without revealing what the computation actually was.</p>
+    </div>
+
+    <div class="glossary-item">
+      <span class="glossary-term">Transaction</span>
+      <p class="glossary-def">The act of an account producing and consuming notes, always resulting in a STARK proof once it executes.</p>
+    </div>
+
+    <div class="glossary-item">
+      <span class="glossary-term">Word</span>
+      <p class="glossary-def">A unit of data made up of four Felts, used as the basic building block for computation and storage inside Miden.</p>
+    </div>
+
+    <div class="glossary-item">
+      <span class="glossary-term">Zero-Knowledge Proof</span>
+      <p class="glossary-def">A way of proving that something is true without revealing any of the information that makes it true.</p>
+    </div>
+
+  </div>
+
+  <div class="page-nav">
+    <a href="products-and-ecosystem.html">← Products & Ecosystem</a>
+    <a class="next-btn" href="index.html">Back to Home →</a>
+  </div>
+</main>
+
+<footer>
+  <p>Developed by <a href="https://x.com/J_Caldwell21" target="_blank">Dubem</a> &nbsp;·&nbsp; Not official Miden documentation &nbsp;·&nbsp; <a href="https://miden.xyz" target="_blank">miden.xyz</a></p>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

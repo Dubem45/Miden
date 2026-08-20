@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy & Guardian — Miden Handbook</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">
+    <img src="favicon.png" alt="Miden" />
+    <span>MIDEN</span> HANDBOOK
+  </a>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="what-is-miden.html">What is Miden</a></li>
+      <li><a href="why-miden-exists.html">Why It Exists</a></li>
+      <li><a href="core-concepts.html">Core Concepts</a></li>
+      <li><a href="how-miden-works.html">How It Works</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+    </ul>
+    <button class="theme-toggle" id="theme-toggle">☀ Light</button>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="what-is-miden.html">01 — What is Miden?</a>
+  <a href="why-miden-exists.html">02 — Why Miden Exists</a>
+  <a href="core-concepts.html">03 — Core Concepts</a>
+  <a href="how-miden-works.html">04 — How Miden Works</a>
+  <a href="local-vs-delegated.html">05 — Local vs Delegated Proving</a>
+  <a href="privacy-and-guardian.html">06 — Privacy & Guardian</a>
+  <a href="products-and-ecosystem.html">07 — Products & Ecosystem</a>
+  <a href="glossary.html">08 — Glossary</a>
+</div>
+
+<main>
+  <div class="page-header">
+    <span class="page-eyebrow">06 — Privacy</span>
+    <h1>Privacy & Guardian</h1>
+    <p class="lead">Private state is powerful but it creates a very real problem of its own. If your data lives only on your device, what happens the day your device is lost, broken, or out of sync?</p>
+  </div>
+
+  <div class="content">
+
+    <h3>The problem private state creates</h3>
+    <p>On a public blockchain, the ledger itself is the safety net. Every balance and every transaction sits out in the open, so any device or wallet can simply read the chain and reconstruct the full picture instantly. Nothing is ever truly lost, because everything was already visible to begin with.</p>
+    <p>Miden's privacy model breaks that safety net on purpose, and for good reason, but it does not come for free. Because accounts and notes are private by default, the full details of your account state exist only with the people who are supposed to see them primarily you, on your own device. A solo user who loses their device risks losing access to their account entirely. A user with a shared account risks one careless co-signer withholding updates, leaving everyone else working from stale information. A user with multiple devices has no automatic way for those devices to agree on the latest state, since there is no shared public source of truth to check against.</p>
+
+    <h3>How Guardian solves it</h3>
+    <p>Miden Guardian, built by OpenZeppelin, exists specifically to close this gap without reintroducing the very exposure Miden was built to avoid. Guardian works as an offchain coordination layer sitting alongside Miden, not inside it. It stores backups of a user's private account state so that losing a device does not mean losing the account. It synchronizes that state across multiple devices, so a phone and a laptop can both stay current without a public ledger to check against. It also coordinates multi-party workflows, so that shared accounts requiring several signers can propose, review, and approve changes together before those changes are treated as final.</p>
+
+    <h3>What Guardian is not</h3>
+    <p>It is worth being precise here, because the distinction matters. Guardian is not a private execution environment, and it is not a sequencer or a rollup. Users still execute their own transactions locally and still submit their own proofs to the Miden network exactly as before. Guardian never gains the ability to move a user's funds. It simply stores and coordinates the state data that authorized clients choose to send it, while users keep full cryptographic control over their own accounts at every step.</p>
+
+    <h3>The honest trust model</h3>
+    <p>Miden's own documentation is refreshingly direct about where Guardian's trust boundaries actually sit. A dishonest Guardian provider cannot forge account state, rewrite the historical record, or move assets without the account's required signatures — the worst it could do is misbehave operationally, not steal anything outright. On liveness, a provider could delay or refuse a request, which is why users are encouraged to hold their own recovery keys rather than depending on Guardian as the only path back into their account. On privacy, Guardian protects state from unauthorized outside callers, but the operator running the Guardian server can still see the data it is given, so it is not a zero-knowledge service in itself.</p>
+
+    <h3>Local-only vs local-plus-Guardian</h3>
+
+    <div class="contrast-box">
+      <div class="contrast-side">
+        <h4>Local-Only</h4>
+        <ul>
+          <li>Full privacy, no third party involved</li>
+          <li>Lost device can mean lost account</li>
+          <li>Multiple devices cannot easily stay in sync</li>
+          <li>Shared accounts depend on every signer behaving honestly</li>
+        </ul>
+      </div>
+      <div class="contrast-side">
+        <h4>Local-Plus-Guardian</h4>
+        <ul>
+          <li>Privacy preserved, with operator able to see submitted data</li>
+          <li>Account state can be backed up and recovered</li>
+          <li>Devices sync through a shared coordination layer</li>
+          <li>Shared accounts get a structured way to approve changes</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>The bigger picture</h3>
+    <p>Guardian is Miden's answer to a question every genuinely private system eventually has to face: privacy is only useful if it does not also mean fragility. By keeping recovery, sync, and multi-party coordination offchain and non-custodial, Miden gets to keep its core privacy guarantees on the chain itself, while still giving real users and real institutions a practical way to not lose everything the moment a single device fails.</p>
+
+  </div>
+
+  <div class="page-nav">
+    <a href="local-vs-delegated.html">← Local vs Delegated Proving</a>
+    <a class="next-btn" href="products-and-ecosystem.html">Next: Products & Ecosystem →</a>
+  </div>
+</main>
+
+<footer>
+  <p>Developed by <a href="https://x.com/J_Caldwell21" target="_blank">Dubem</a> &nbsp;·&nbsp; Not official Miden documentation &nbsp;·&nbsp; <a href="https://miden.xyz" target="_blank">miden.xyz</a></p>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How Miden Works — Miden Handbook</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">
+    <img src="favicon.png" alt="Miden" />
+    <span>MIDEN</span> HANDBOOK
+  </a>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="what-is-miden.html">What is Miden</a></li>
+      <li><a href="why-miden-exists.html">Why It Exists</a></li>
+      <li><a href="core-concepts.html">Core Concepts</a></li>
+      <li><a href="how-miden-works.html" class="active">How It Works</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+    </ul>
+    <button class="theme-toggle" id="theme-toggle">☀ Light</button>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="what-is-miden.html">01 — What is Miden?</a>
+  <a href="why-miden-exists.html">02 — Why Miden Exists</a>
+  <a href="core-concepts.html">03 — Core Concepts</a>
+  <a href="how-miden-works.html">04 — How Miden Works</a>
+  <a href="local-vs-delegated.html">05 — Local vs Delegated Proving</a>
+  <a href="privacy-and-guardian.html">06 — Privacy & Guardian</a>
+  <a href="products-and-ecosystem.html">07 — Products & Ecosystem</a>
+  <a href="glossary.html">08 — Glossary</a>
+</div>
+
+<main>
+  <div class="page-header">
+    <span class="page-eyebrow">04 — Mechanics</span>
+    <h1>How Miden Works</h1>
+    <p class="lead">Every transaction on Miden moves through a clear sequence of steps, starting on your own device and ending with a permanent, verified record on Ethereum.</p>
+  </div>
+
+  <div class="content">
+
+    <h3>Step one — creating the transaction</h3>
+    <p>It starts on the user's device. The user decides what they want to do, whether that is sending tokens, interacting with a contract, or consuming a note someone sent them, and the Miden client prepares that transaction locally. Before anything goes anywhere, the client checks that the transaction is structured correctly, and the user signs it to authorize the change.</p>
+
+    <h3>Step two — proving it locally</h3>
+    <p>This is the step that makes Miden different from almost everything else. The Miden VM executes the transaction right there on the user's device and produces something called an execution trace, which is a complete record of exactly how the computation unfolded. From that trace, the device generates a STARK proof — a small piece of cryptographic evidence that says the computation was done correctly, without revealing any of the private details inside it. For cases where a user's device is not powerful enough, Miden allows the proof to be generated instead by a specialized external prover. Even then, the user's privacy is preserved, since the prover only ever sees what it needs to generate the proof.</p>
+
+    <h3>Step three — submitting to the network</h3>
+    <p>Once the proof exists, the signed transaction and its proof get submitted to Miden's network nodes. It lands in something called the mempool, which is a waiting area for transactions that have not yet been included in a block. Nodes do a basic check on the transaction's structure and signature before letting it sit there.</p>
+
+    <h3>Step four — selection and batching</h3>
+    <p>An operator picks transactions out of that waiting area and groups them into batches. Because Miden's actor model allows independent accounts to be processed without waiting on each other, transactions that do not conflict can be batched and processed in parallel instead of one at a time. This is a big part of why the network can stay fast even as usage grows.</p>
+
+    <h3>Step five — proving the batch and building the block</h3>
+    <p>Once a batch is formed, the operator generates a proof attesting that every transaction inside that batch is valid. Multiple batches then get rolled up together into a block, and a recursive proof is generated for the entire block, essentially a proof that vouches for all the smaller proofs inside it at once. This recursive structure is what allows Miden to compress an enormous amount of activity down into one lightweight piece of cryptographic evidence.</p>
+
+    <h3>Step six — settling on Ethereum</h3>
+    <p>The finished block, along with its aggregated proof and a commitment representing the new state, gets submitted through AggLayer to Ethereum. A smart contract checks the proof's validity, and once it passes, it updates the official state root. This is the moment Miden's state becomes anchored to Ethereum's security.</p>
+
+    <h3>Step seven — finalization</h3>
+    <p>With the state root updated, the transaction is considered finalized. Receipts and events get generated, wallets get notified, and the user's local view of their own account updates to reflect the new confirmed state.</p>
+
+    <h3>Why this sequence matters</h3>
+    <p>Almost every other blockchain does its heavy computation centrally and reveals everything in the process. Miden flips that order. The heaviest computation is the part that contains all the sensitive details happens privately on the user's own device, before anything is shared. By the time anything reaches the public network, what is left is just a proof and a commitment: enough for the world to trust that everything happened correctly, without ever seeing what actually happened.</p>
+
+  </div>
+
+  <div class="page-nav">
+    <a href="core-concepts.html">← Core Concepts</a>
+    <a class="next-btn" href="local-vs-delegated.html">Next: Local vs Delegated Proving →</a>
+  </div>
+</main>
+
+<footer>
+  <p>Developed by <a href="https://x.com/J_Caldwell21" target="_blank">Dubem</a> &nbsp;·&nbsp; Not official Miden documentation &nbsp;·&nbsp; <a href="https://miden.xyz" target="_blank">miden.xyz</a></p>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

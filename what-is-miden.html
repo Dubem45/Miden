@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What is Miden? — Miden Handbook</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">
+    <img src="favicon.png" alt="Miden" />
+    <span>MIDEN</span> HANDBOOK
+  </a>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="what-is-miden.html" class="active">What is Miden</a></li>
+      <li><a href="why-miden-exists.html">Why It Exists</a></li>
+      <li><a href="core-concepts.html">Core Concepts</a></li>
+      <li><a href="how-miden-works.html">How It Works</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+    </ul>
+    <button class="theme-toggle" id="theme-toggle">☀ Light</button>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="what-is-miden.html">01 — What is Miden?</a>
+  <a href="why-miden-exists.html">02 — Why Miden Exists</a>
+  <a href="core-concepts.html">03 — Core Concepts</a>
+  <a href="how-miden-works.html">04 — How Miden Works</a>
+  <a href="local-vs-delegated.html">05 — Local vs Delegated Proving</a>
+  <a href="privacy-and-guardian.html">06 — Privacy & Guardian</a>
+  <a href="products-and-ecosystem.html">07 — Products & Ecosystem</a>
+  <a href="glossary.html">08 — Glossary</a>
+</div>
+
+<main>
+  <div class="page-header">
+    <span class="page-eyebrow">01 — Introduction</span>
+    <h1>What is Miden?</h1>
+    <p class="lead">Miden is a blockchain built for privacy, where your transactions stay yours, even though the whole world can still trust they are real.</p>
+  </div>
+
+  <div class="content">
+
+    <h3>Explain it like I'm 5</h3>
+    <p>Imagine every kid in school has to do their homework on a giant whiteboard at the front of the class, where everyone — teachers, other students, and even kids from other schools, can see every answer written down. That is basically how blockchains work today. They are public, so everyone can see everyone else's money moves.</p>
+    <p>Miden gives you your own notebook instead. You do your homework at your desk, privately, and when you are done you do not show anyone the notebook. You simply hold up a special sticker that proves you did the homework correctly and did not cheat. The teacher checks the sticker rather than the notebook, and nobody else ever sees what is written inside. That sticker is what is known as a zero-knowledge proof, and it lets you prove something is true without ever showing your work.</p>
+
+    <h3>Why this actually matters</h3>
+    <p>Blockchains were built mainly to move tokens around. Miden was built for something harder, which is real finance: payroll, banking, treasuries, and trading desks. These are things that legally and practically cannot be fully public. A company cannot put its entire payroll on a public ledger where any competitor can see what every employee earns. A bank cannot expose every customer's balance to anyone holding a wallet address. An institution cannot trade freely if its position sizes are visible to the whole market before the trade even settles.</p>
+    <p>Because of this, serious financial use cases simply could not move onchain — not because blockchains were too slow, but because they were not private enough. Miden exists specifically to close that gap, and the team behind it describes Miden as "the edge blockchain," since it pushes computation out to the edge, onto each user's own device, instead of keeping everything centralized.</p>
+
+    <h3>Traditional blockchains vs Miden</h3>
+
+    <div class="contrast-box">
+      <div class="contrast-side">
+        <h4>Traditional Blockchains</h4>
+        <ul>
+          <li>Every balance and transfer is public</li>
+          <li>All computation happens on central nodes</li>
+          <li>Privacy is bolted on afterward, if at all</li>
+          <li>Speed drops as more people use the network</li>
+        </ul>
+      </div>
+      <div class="contrast-side">
+        <h4>Miden</h4>
+        <ul>
+          <li>Accounts and notes are private by default</li>
+          <li>Computation happens locally on your device</li>
+          <li>Privacy is built into the protocol from day one</li>
+          <li>Performance holds because everyone executes in parallel</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>What Miden is and is not</h3>
+    <p>Miden is a privacy first blockchain built for financial applications, where transactions are proven correct without revealing their contents, and where your own device does the computing instead of a faraway server. It is also designed to remain secure even against future quantum computers. Miden is not simply "a faster Ethereum," since speed is a side effect of its design rather than the whole point. It is not a mixer or anonymizing tool bolted onto an existing chain, and it is not a place where privacy means an absence of rules, since compliance and privacy are meant to coexist by design. It is also worth being clear that Miden is not fully live yet. It currently runs on a public testnet, with mainnet still ahead.</p>
+
+  </div>
+
+  <div class="page-nav">
+    <a href="index.html">← Home</a>
+    <a class="next-btn" href="why-miden-exists.html">Next: Why Miden Exists →</a>
+  </div>
+</main>
+
+<footer>
+  <p>Developed by <a href="https://x.com/J_Caldwell21" target="_blank">Dubem</a> &nbsp;·&nbsp; Not official Miden documentation &nbsp;·&nbsp; <a href="https://miden.xyz" target="_blank">miden.xyz</a></p>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

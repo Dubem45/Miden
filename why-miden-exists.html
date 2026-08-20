@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Why Miden Exists — Miden Handbook</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">
+    <img src="favicon.png" alt="Miden" />
+    <span>MIDEN</span> HANDBOOK
+  </a>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="what-is-miden.html">What is Miden</a></li>
+      <li><a href="why-miden-exists.html" class="active">Why It Exists</a></li>
+      <li><a href="core-concepts.html">Core Concepts</a></li>
+      <li><a href="how-miden-works.html">How It Works</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+    </ul>
+    <button class="theme-toggle" id="theme-toggle">☀ Light</button>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="what-is-miden.html">01 — What is Miden?</a>
+  <a href="why-miden-exists.html">02 — Why Miden Exists</a>
+  <a href="core-concepts.html">03 — Core Concepts</a>
+  <a href="how-miden-works.html">04 — How Miden Works</a>
+  <a href="local-vs-delegated.html">05 — Local vs Delegated Proving</a>
+  <a href="privacy-and-guardian.html">06 — Privacy & Guardian</a>
+  <a href="products-and-ecosystem.html">07 — Products & Ecosystem</a>
+  <a href="glossary.html">08 — Glossary</a>
+</div>
+
+<main>
+  <div class="page-header">
+    <span class="page-eyebrow">02 — Origin</span>
+    <h1>Why Miden Exists</h1>
+    <p class="lead">Miden exists because blockchains force a trade off between being trustworthy and being private, and for real finance, that trade off is a dealbreaker.</p>
+  </div>
+
+  <div class="content">
+
+    <h3>The problem with normal blockchains</h3>
+    <p>Every traditional blockchain works the same way at its core. One shared, public ledger records every account balance and every transaction, and every node in the network has to see that data in order to check whether it is valid. This is exactly what makes blockchains trustworthy in the first place, since anyone can independently verify that nothing fraudulent happened. But it comes at a steep cost. Visibility and trust were bundled together as a single package, and there was never an option to take one without the other.</p>
+    <p>For sending small amounts of crypto between friends, that bundle is mostly fine. For real financial infrastructure, it becomes a serious problem. A neobank cannot run customer accounts onchain if every transfer, salary deposit, and balance is sitting in public view for competitors, scammers, and curious strangers to inspect. A trading desk cannot place serious orders onchain if its position size is visible the moment it submits a transaction, since other participants could trade against it before it even settles. A company cannot run payroll onchain if anyone can look up exactly what every employee is paid.</p>
+    <p>None of this is a hypothetical concern. It is the actual reason serious financial products never moved onchain, even after years of blockchains getting faster and cheaper.</p>
+
+    <h3>Why speed was never the real bottleneck</h3>
+    <p>A lot of blockchain projects assumed the missing piece was simply more speed or lower fees, so an entire generation of networks competed purely on transactions per second. Miden's founding team, several of whom came from Polygon and had spent years building scaling infrastructure, kept running into a different wall. Even a perfectly fast, perfectly cheap blockchain is still a public one by default, and speed does nothing to solve that. You can process a million transactions a second and every single one is still visible to anyone who looks.</p>
+    <p>Miden was built on the belief that privacy needed to be solved at the architecture level, not added later as a feature, and that real adoption from finance would not happen until that was fixed.</p>
+
+    <h3>How Miden actually closes the gap</h3>
+    <p>Instead of having one giant shared ledger that every node must read in full, Miden gives each account the ability to compute and prove its own state changes, privately, on the user's own device. Once a transaction is done, the user does not broadcast the full details to the network. They broadcast a zero-knowledge proof that says the transaction was valid, without revealing what was inside it. The network checks that proof instantly, with total confidence, while learning nothing about the actual balances, amounts, or counterparties involved. Trust and visibility, the two things every other blockchain had welded together, get separated cleanly for the first time.</p>
+
+    <h3>Old way vs Miden's way</h3>
+
+    <div class="contrast-box">
+      <div class="contrast-side">
+        <h4>Old Way</h4>
+        <ul>
+          <li>Every balance and transfer visible to the entire network</li>
+          <li>Trust requires full transparency</li>
+          <li>Privacy bolted on afterward through mixers or add-ons</li>
+          <li>Institutions stay offchain because exposure is too risky</li>
+        </ul>
+      </div>
+      <div class="contrast-side">
+        <h4>Miden's Way</h4>
+        <ul>
+          <li>Only a cryptographic commitment goes onchain</li>
+          <li>Trust comes from a verifiable proof, not visibility</li>
+          <li>Privacy is a built-in property of every account and note</li>
+          <li>Institutions can finally operate onchain safely</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="page-nav">
+    <a href="what-is-miden.html">← What is Miden?</a>
+    <a class="next-btn" href="core-concepts.html">Next: Core Concepts →</a>
+  </div>
+</main>
+
+<footer>
+  <p>Developed by <a href="https://x.com/J_Caldwell21" target="_blank">Dubem</a> &nbsp;·&nbsp; Not official Miden documentation &nbsp;·&nbsp; <a href="https://miden.xyz" target="_blank">miden.xyz</a></p>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

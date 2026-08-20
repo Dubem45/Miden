@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Core Concepts — Miden Handbook</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">
+    <img src="favicon.png" alt="Miden" />
+    <span>MIDEN</span> HANDBOOK
+  </a>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="what-is-miden.html">What is Miden</a></li>
+      <li><a href="why-miden-exists.html">Why It Exists</a></li>
+      <li><a href="core-concepts.html" class="active">Core Concepts</a></li>
+      <li><a href="how-miden-works.html">How It Works</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+    </ul>
+    <button class="theme-toggle" id="theme-toggle">☀ Light</button>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="what-is-miden.html">01 — What is Miden?</a>
+  <a href="why-miden-exists.html">02 — Why Miden Exists</a>
+  <a href="core-concepts.html">03 — Core Concepts</a>
+  <a href="how-miden-works.html">04 — How Miden Works</a>
+  <a href="local-vs-delegated.html">05 — Local vs Delegated Proving</a>
+  <a href="privacy-and-guardian.html">06 — Privacy & Guardian</a>
+  <a href="products-and-ecosystem.html">07 — Products & Ecosystem</a>
+  <a href="glossary.html">08 — Glossary</a>
+</div>
+
+<main>
+  <div class="page-header">
+    <span class="page-eyebrow">03 — Foundations</span>
+    <h1>Core Concepts</h1>
+    <p class="lead">Miden runs on a small set of ideas that are different from almost every other blockchain. Understanding these few concepts unlocks everything else about how it works.</p>
+  </div>
+
+  <div class="content">
+
+    <h3>The actor model</h3>
+    <p>Picture a school where every classroom runs completely independently. Each classroom has its own teacher, its own rules, and its own attendance book, and nothing happens in one classroom unless someone inside that classroom decides it should. If Classroom A wants to send a note to Classroom B, they write it down, pass it through the hallway, and Classroom B chooses what to do with it. Nobody outside either classroom needs to know what happened, and the school office only needs a confirmation that the message was delivered honestly.</p>
+    <p>That is the actor model, and it is the foundation Miden is built on. Every account on Miden behaves like its own classroom. It is a self-contained program with its own state, its own rules, and the ability to act on its own. Accounts do not share one giant pool of data the way other blockchains do. They simply pass messages to each other and decide, individually, how to react.</p>
+
+    <h3>Accounts</h3>
+    <p>An account on Miden is not just a wallet holding a balance. It is closer to a small program that can hold assets, store data, and run its own logic. A simple personal wallet is an account. A company treasury with custom withdrawal rules is also an account. Even a smart contract like a trading pool is an account. Every account manages its own state privately, and only a small cryptographic commitment representing that state is ever shared with the network.</p>
+
+    <h3>Notes</h3>
+    <p>If accounts are like classrooms, notes are the actual messages being passed between them. A note is how value and information move from one account to another. It can carry tokens, data, or instructions, and it comes with a small program attached that defines exactly how it is allowed to be opened and used. Sending someone money on Miden means creating a note, and receiving that money means consuming the note, somewhat like handing someone a sealed envelope that only they are able to open under the rules written on the outside.</p>
+
+    <h3>Client-side proving</h3>
+    <p>This is the piece that makes the whole privacy model possible. On other blockchains, computation happens on the network's servers, where everyone can see it happening. On Miden, computation happens locally, on the user's own device. Once that computation is finished, the device produces a small proof confirming the work was done correctly, and only that proof, not the underlying data  gets sent to the network. This is why Miden's own team describes it as the edge blockchain. The heavy lifting moves out to the edge, onto individual devices, instead of staying centralized in the middle.</p>
+
+    <h3>Old model vs Miden's model</h3>
+
+    <div class="contrast-box">
+      <div class="contrast-side">
+        <h4>Old Model</h4>
+        <ul>
+          <li>One shared ledger every node reads in full</li>
+          <li>Computation happens centrally on the network</li>
+          <li>Privacy not possible without an add-on tool</li>
+          <li>Every account follows identical, rigid rules</li>
+        </ul>
+      </div>
+      <div class="contrast-side">
+        <h4>Miden's Model</h4>
+        <ul>
+          <li>Each account keeps and proves its own state</li>
+          <li>Computation happens locally on the user's device</li>
+          <li>Privacy is the default, not an extra feature</li>
+          <li>Each account can run its own custom logic</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="page-nav">
+    <a href="why-miden-exists.html">← Why Miden Exists</a>
+    <a class="next-btn" href="how-miden-works.html">Next: How Miden Works →</a>
+  </div>
+</main>
+
+<footer>
+  <p>Developed by <a href="https://x.com/J_Caldwell21" target="_blank">Dubem</a> &nbsp;·&nbsp; Not official Miden documentation &nbsp;·&nbsp; <a href="https://miden.xyz" target="_blank">miden.xyz</a></p>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

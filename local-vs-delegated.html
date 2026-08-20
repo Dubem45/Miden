@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local vs Delegated Proving — Miden Handbook</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">
+    <img src="favicon.png" alt="Miden" />
+    <span>MIDEN</span> HANDBOOK
+  </a>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="what-is-miden.html">What is Miden</a></li>
+      <li><a href="why-miden-exists.html">Why It Exists</a></li>
+      <li><a href="core-concepts.html">Core Concepts</a></li>
+      <li><a href="how-miden-works.html">How It Works</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+    </ul>
+    <button class="theme-toggle" id="theme-toggle">☀ Light</button>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="what-is-miden.html">01 — What is Miden?</a>
+  <a href="why-miden-exists.html">02 — Why Miden Exists</a>
+  <a href="core-concepts.html">03 — Core Concepts</a>
+  <a href="how-miden-works.html">04 — How Miden Works</a>
+  <a href="local-vs-delegated.html">05 — Local vs Delegated Proving</a>
+  <a href="privacy-and-guardian.html">06 — Privacy & Guardian</a>
+  <a href="products-and-ecosystem.html">07 — Products & Ecosystem</a>
+  <a href="glossary.html">08 — Glossary</a>
+</div>
+
+<main>
+  <div class="page-header">
+    <span class="page-eyebrow">05 — Deep Dive</span>
+    <h1>Local vs Delegated Proving</h1>
+    <p class="lead">Every transaction on Miden needs a proof. Miden gives you two ways to get one  prove it yourself, or hand the heavy lifting to someone built for it.</p>
+  </div>
+
+  <div class="content">
+
+    <h3>The problem proving creates</h3>
+    <p>Zero-knowledge proofs are what let Miden keep transactions private while still letting the network trust them. The catch is that generating a STARK proof is genuinely heavy computational work. It demands real processing power and memory  the kind of resources a laptop or a server can handle comfortably but a phone often cannot. If Miden only allowed proving on the same device that created the transaction, plenty of everyday users on weaker hardware would simply be locked out of the network.</p>
+
+    <h3>Local proving</h3>
+    <p>Local proving is the default, privacy-maximizing path. The user's own device runs the Miden VM, executes the transaction, and generates the STARK proof itself — start to finish, without anyone else ever touching the data. Nothing about the transaction's contents leaves the device until the finished proof is ready to be submitted. This is the purest version of Miden's privacy model, since the user never has to trust another party with anything sensitive.</p>
+
+    <h3>Delegated proving</h3>
+    <p>Delegated proving exists for the moments when local proving is not practical. Instead of the user's own device doing the heavy math, the work gets handed off to a specialized external prover — hardware purpose-built and optimized for generating STARK proofs quickly. The user still creates and signs the transaction themselves, and the delegated prover only ever receives what it strictly needs to generate the proof. It does not get a window into the user's broader private state. The architecture deliberately separates transaction creation, proof generation, and verification into distinct roles, which is exactly what makes it safe to hand proving off without handing over trust along with it.</p>
+
+    <h3>Why both exist side by side</h3>
+    <p>Miden's own team has been direct about the reasoning. Generating proofs is computationally intensive, end-user devices like smartphones often cannot do it efficiently, and specialized provers can run optimized hardware built specifically for the mathematical operations STARK proofs require. Rather than forcing every user onto powerful hardware, or forcing every user to give up privacy for speed, Miden lets the choice be situational. A user on a capable laptop with a privacy-sensitive transaction might prove locally. A user on a phone, or an application processing high volumes quickly, might lean on a delegated prover instead.</p>
+
+    <h3>Local proving vs delegated proving</h3>
+
+    <div class="contrast-box">
+      <div class="contrast-side">
+        <h4>Local Proving</h4>
+        <ul>
+          <li>Runs entirely on the user's own device</li>
+          <li>Strongest possible privacy guarantee</li>
+          <li>Limited by the user's own hardware</li>
+          <li>Best for sensitive, lower-frequency transactions</li>
+        </ul>
+      </div>
+      <div class="contrast-side">
+        <h4>Delegated Proving</h4>
+        <ul>
+          <li>Runs on specialized external prover hardware</li>
+          <li>Privacy preserved through architectural separation</li>
+          <li>Not limited by the user's device capabilities</li>
+          <li>Best for high-volume or resource-constrained situations</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>The bigger picture</h3>
+    <p>This choice is what keeps Miden usable in the real world instead of only working in theory. A protocol that demanded everyone prove everything locally would quietly exclude ordinary users. A protocol that only ever used centralized provers would quietly give up the privacy guarantees Miden was built around. By supporting both paths and keeping the underlying trust model intact either way, Miden avoids having to choose between being accessible and being private.</p>
+
+  </div>
+
+  <div class="page-nav">
+    <a href="how-miden-works.html">← How Miden Works</a>
+    <a class="next-btn" href="privacy-and-guardian.html">Next: Privacy & Guardian →</a>
+  </div>
+</main>
+
+<footer>
+  <p>Developed by <a href="https://x.com/J_Caldwell21" target="_blank">Dubem</a> &nbsp;·&nbsp; Not official Miden documentation &nbsp;·&nbsp; <a href="https://miden.xyz" target="_blank">miden.xyz</a></p>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
